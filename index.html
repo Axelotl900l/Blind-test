@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blind test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#24105c;--card:#35197d;--ink:#fff6e9;--pop:#ff6f91;--on:#24105c;--hot:#ffd23f;--ok:#12805c;--no:#b8264f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.5 Figtree,"Trebuchet MS",sans-serif;background:repeating-radial-gradient(circle at 100% 0,transparent 0 46px,#ffffff0a 47px 49px),var(--bg)}
+main{max-width:640px;margin:auto;padding:28px 18px}
+h1{font:400 clamp(3rem,15vw,5.4rem)/1 Shrikhand,Georgia,serif;margin:8px 0 26px;color:var(--hot);text-shadow:4px 4px 0 var(--pop);transform:rotate(-4deg)}
+h2{font:400 1.6rem Shrikhand,Georgia,serif;margin:28px 0 8px}
+button,input{font:inherit;font-weight:800;border-radius:16px;border:2px solid transparent;padding:14px 18px;background:var(--card);color:var(--ink)}
+button{cursor:pointer;text-align:left;box-shadow:0 5px 0 #0f0533;transition:transform .1s,box-shadow .1s}
+button:hover:enabled{border-color:var(--hot)}
+button:active:enabled{transform:translateY(4px);box-shadow:0 1px 0 #0f0533}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+input{width:100%;border-color:#ffffff33}input::placeholder{color:#cbbdf2}
+.main{background:var(--pop);color:var(--on);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.themes button{min-height:96px;font:400 1.5rem/1.2 Shrikhand,Georgia,serif;color:var(--on);background:var(--hot)}
+.themes button:nth-child(2n){background:var(--pop)}
+.themes button:nth-child(3n){background:#5ee0c6}
+.themes button:hover:enabled{border-color:#fff}
+.disc{width:220px;height:220px;border-radius:50%;margin:20px auto;background:radial-gradient(circle,var(--bg) 0 4%,var(--hot) 5% 24%,var(--pop) 25% 28%,transparent 29%),conic-gradient(#ffffff2e,transparent 15% 50%,#ffffff2e,transparent 65%),repeating-radial-gradient(circle,#10061f 0 3px,#2b1b4a 4px 5px);box-shadow:0 14px 34px #0009}
+.spin{animation:s 1.8s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion){.spin{animation:none}}
+.bar{height:14px;background:#0f0533;border-radius:9px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--hot)}
+.ok,.ok:disabled{background:var(--ok);color:#fff}.no,.no:disabled{background:var(--no);color:#fff}
+button:disabled{cursor:default;color:var(--ink)}.ok:disabled,.no:disabled{color:#fff}
+label{display:block;font-weight:800}
+.cats label{background:var(--card);padding:14px;border-radius:16px;cursor:pointer}
+.cats label:has(:checked){background:var(--hot);color:var(--on)}
+.cats input{width:auto;margin-right:10px}
+select{display:block;width:100%;font:inherit;padding:10px;margin-top:6px;border-radius:12px;background:var(--card);color:var(--ink)}
+.big{width:100%;font-size:1.3rem}
+main{max-width:1100px}
+.screen{border:8px solid #0f0533;border-radius:22px;padding:18px;background:var(--bg)}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.phone{border:8px solid #0f0533;border-radius:32px;padding:14px;min-height:300px}
+.phone button,.phone input{width:100%;margin-bottom:12px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.ans>*{color:#24105c;padding:16px;border-radius:14px;font-weight:800;text-align:center;min-height:70px}
+.c0{background:#ff6f91!important}.c1{background:#ffd23f!important}.c2{background:#5ee0c6!important}.c3{background:#a9c7ff!important}
+.code{font-size:3rem;font-weight:800;letter-spacing:8px;color:var(--hot);text-align:center}
+.dim{opacity:.3}
+.cats label{display:flex;align-items:center;gap:12px;background:var(--card);padding:14px 16px;border-radius:16px;border:2px solid transparent;box-shadow:0 5px 0 #0f0533;cursor:pointer}
+.cats label:hover{border-color:var(--hot)}
+.cats input{appearance:none;-webkit-appearance:none;flex:none;width:30px;height:30px;margin:0;padding:0;border:0;border-radius:50%;background:repeating-radial-gradient(circle,#10061f 0 2px,#4a3580 3px 4px);cursor:pointer}
+.cats input:checked{background:radial-gradient(circle,#24105c 0 12%,#ff6f91 14% 45%,transparent 48%),repeating-radial-gradient(circle,#10061f 0 2px,#4a3580 3px 4px);animation:s 2s linear infinite}
+@media(prefers-reduced-motion){.cats input:checked{animation:none}}
+select{appearance:none;-webkit-appearance:none;font-weight:800;border:2px solid var(--pop);box-shadow:0 5px 0 #0f0533}
+</style>
+</head>
+<body>
+<main><h1>Blind test</h1><div id="screen"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const THEMES={
+"Tubes français":["Stromae|Alors on danse","Angèle|Balance ton quoi","Indochine|L'aventurier","Céline Dion|Pour que tu m'aimes encore","Daft Punk|One More Time","Louane|Jour 1","Claude François|Alexandrie Alexandra","Christophe Maé|On s'attache","Soprano|Le diable ne s'habille plus en Prada","Jean-Jacques Goldman|Quand la musique est bonne","Aya Nakamura|Djadja","Téléphone|Un autre monde"],
+"Années 80":["a-ha|Take On Me","Michael Jackson|Billie Jean","Queen|I Want to Break Free","Cyndi Lauper|Girls Just Want to Have Fun","Europe|The Final Countdown","Toto|Africa","Eurythmics|Sweet Dreams","Survivor|Eye of the Tiger","Wham!|Wake Me Up Before You Go-Go","Madonna|Like a Virgin","The Police|Every Breath You Take","Bon Jovi|Livin' on a Prayer"],
+"Hits 2010+":["The Weeknd|Blinding Lights","Ed Sheeran|Shape of You","Pharrell Williams|Happy","Mark Ronson|Uptown Funk","Adele|Rolling in the Deep","Dua Lipa|Levitating","Billie Eilish|bad guy","Harry Styles|As It Was","Imagine Dragons|Believer","Avicii|Wake Me Up","Luis Fonsi|Despacito","Miley Cyrus|Flowers"],
+"Rock":["AC/DC|Back In Black","Nirvana|Smells Like Teen Spirit","Queen|We Will Rock You","The White Stripes|Seven Nation Army","Guns N' Roses|Sweet Child O' Mine","The Rolling Stones|Paint It Black","Linkin Park|Numb","Green Day|Basket Case","Deep Purple|Smoke on the Water","The Killers|Mr. Brightside","Oasis|Wonderwall","Metallica|Enter Sandman"]};
+Object.assign(THEMES,{
+"Films":["John Williams|Hedwig's Theme|Harry Potter","John Williams|Imperial March|Star Wars","John Williams|Jurassic Park|Jurassic Park","Klaus Badelt|He's a Pirate|Pirates des Caraïbes","Alan Silvestri|Back to the Future|Retour vers le futur","Ray Parker|Ghostbusters|SOS Fantômes","Céline Dion|My Heart Will Go On|Titanic","Kenny Loggins|Danger Zone|Top Gun","Hans Zimmer|Time|Inception","Simple Minds|Don't You|Breakfast Club"],
+"Dessins animés":["Anaïs Delva|Libérée|La Reine des neiges","Smash Mouth|All Star|Shrek","Randy Newman|You've Got a Friend in Me|Toy Story","Elton John|Can You Feel the Love Tonight|Le Roi lion","Auli'i Cravalho|How Far I'll Go|Vaiana","Will Smith|Friend Like Me|Aladdin","Phil Collins|You'll Be in My Heart|Tarzan","Jason Paige|Pokémon|Pokémon","Danny Elfman|Simpsons|Les Simpson","Miguel|Remember Me|Coco"],
+"Pubs (devine la marque)":["Marvin Gaye|I Heard It Through the Grapevine|Levi's","The Clash|Should I Stay or Should I Go|Levi's","Babylon Zoo|Spaceman|Levi's","Etta James|I Just Want to Make Love to You|Coca-Cola Light","Shocking Blue|Venus|Gillette Venus","Feist|1234|Apple","Yael Naim|New Soul|Apple","José González|Heartbeats|Sony Bravia","Nina Simone|My Baby Just Cares for Me|Chanel"],
+"Séries TV":["The Rembrandts|I'll Be There for You|Friends","Ramin Djawadi|Game of Thrones|Game of Thrones","Kyle Dixon|Stranger Things|Stranger Things","Cecilia Krull|My Life Is Going On|La Casa de Papel","Gary Portnoy|Where Everybody Knows|Cheers","Jazzy Jeff|Fresh Prince|Le Prince de Bel-Air","Jonathan Wolff|Seinfeld|Seinfeld","Mark Snow|X-Files|X-Files"]});
+
+THEMES["Tubes français"].push(...["Stromae|Papaoutai", "Indila|Dernière danse", "Zaz|Je veux", "Kendji Girac|Andalouse", "Vianney|Pas là", "Julien Doré|Coco Câline", "Patrick Bruel|Casser la voix", "France Gall|Ella, elle l'a", "Johnny Hallyday|Allumer le feu", "Mylène Farmer|Désenchantée"]);
+THEMES["Années 80"].push(...["Michael Jackson|Beat It", "Queen|Radio Ga Ga", "Depeche Mode|Just Can't Get Enough", "Tears For Fears|Everybody Wants to Rule the World", "Lionel Richie|All Night Long", "Whitney Houston|I Wanna Dance with Somebody", "Kool & The Gang|Celebration", "Rick Astley|Never Gonna Give You Up"]);
+THEMES["Hits 2010+"].push(...["The Weeknd|Starboy", "Bruno Mars|Locked Out of Heaven", "Sia|Cheap Thrills", "OneRepublic|Counting Stars", "Clean Bandit|Rockabye", "Dua Lipa|Don't Start Now", "Lady Gaga|Bad Romance", "Coldplay|A Sky Full of Stars"]);
+THEMES["Rock"].push(...["AC/DC|Highway to Hell", "Queen|Don't Stop Me Now", "The Cranberries|Zombie", "Red Hot Chili Peppers|Californication", "Scorpions|Wind of Change", "Blur|Song 2", "Muse|Uprising", "The Offspring|The Kids Aren't Alright"]);
+THEMES["Films"].push(...["Hans Zimmer|Cornfield Chase|Interstellar", "John Williams|Superman|Superman", "Bill Conti|Gonna Fly Now|Rocky", "Howard Shore|Concerning Hobbits|Le Seigneur des anneaux", "Alan Silvestri|The Avengers|Avengers", "Bee Gees|Stayin' Alive|La Fièvre du samedi soir"]);
+THEMES["Dessins animés"].push(...["Jodi Benson|Part of Your World|La Petite Sirène", "Donny Osmond|I'll Make a Man Out of You|Mulan", "Mandy Moore|I See the Light|Raiponce", "Stephanie Beatriz|Waiting On a Miracle|Encanto", "Hans Zimmer|Oogway Ascends|Kung Fu Panda", "Michael Giacchino|Married Life|Là-haut"]);
+THEMES["Pubs (devine la marque)"].push(...["Ben E. King|Stand By Me|Levi's", "The Ting Tings|Shut Up and Let Me Go|Apple", "Jet|Are You Gonna Be My Girl|Apple", "CSS|Music Is My Hot Hot Sex|Apple", "Caesars|Jerk It Out|Apple"]);
+THEMES["Séries TV"].push(...["BoDeans|Closer to Free|La Vie à cinq", "Danny Elfman|Desperate Housewives|Desperate Housewives", "Nick Cave|Red Right Hand|Peaky Blinders", "Alabama 3|Woke Up This Morning|Les Soprano", "The Who|Who Are You|Les Experts"]);
+THEMES["Tubes français"].push(..."Stromae|Formidable;Angèle|Oui ou non;Indochine|3e sexe;Céline Dion|On ne change pas;Claude François|Cette année-là;Michel Sardou|Les lacs du Connemara;Francis Cabrel|Je l'aime à mourir;Alain Souchon|Foule sentimentale;Renaud|Mistral gagnant;Édith Piaf|La vie en rose;Charles Aznavour|La bohème;Joe Dassin|Les Champs-Élysées;Niagara|J'ai vu;Images|Les démons de minuit;Desireless|Voyage voyage;Calogero|En apesanteur;M|Je dis aime;Gims|Bella;Amel Bent|Ma philosophie;Slimane|Paname;Clara Luciani|La grenade;Pierre de Maere|Un jour je marierai un ange".split(";"));
+THEMES["Années 80"].push(..."Michael Jackson|Thriller;Madonna|Material Girl;Prince|Purple Rain;A-ha|The Sun Always Shines;Duran Duran|The Reflex;Culture Club|Karma Chameleon;Phil Collins|In the Air Tonight;Soft Cell|Tainted Love;Men at Work|Down Under;Dexys|Come On Eileen;Alphaville|Big in Japan;Modern Talking|You're My Heart;Frankie Goes|Relax;Irene Cara|Flashdance;Hall & Oates|Maneater;Billy Idol|Dancing with Myself".split(";"));
+THEMES["Hits 2010+"].push(..."Ed Sheeran|Perfect;Adele|Hello;Maroon 5|Sugar;Justin Bieber|Sorry;Shakira|Waka Waka;Sia|Chandelier;Lorde|Royals;Gotye|Somebody That I Used To Know;Carly Rae Jepsen|Call Me Maybe;PSY|Gangnam Style;Lady Gaga|Shallow;Glass Animals|Heat Waves;The Kid LAROI|Stay;Rema|Calm Down;Taylor Swift|Shake It Off;Olivia Rodrigo|good 4 u".split(";"));
+THEMES["Rock"].push(..."AC/DC|Thunderstruck;Nirvana|Come As You Are;Queen|Bohemian Rhapsody;The Beatles|Come Together;Led Zeppelin|Whole Lotta Love;The Clash|London Calling;U2|With or Without You;Aerosmith|Dream On;Pink Floyd|Another Brick in the Wall;Radiohead|Creep;Arctic Monkeys|Do I Wanna Know;Foo Fighters|Everlong;Evanescence|Bring Me to Life;System Of A Down|Chop Suey;The Cure|Boys Don't Cry;Kiss|I Was Made for Lovin' You".split(";"));
+THEMES["Films"].push(..."John Williams|Schindler|La Liste de Schindler;John Williams|Raiders March|Indiana Jones;Hans Zimmer|Now We Are Free|Gladiator;James Horner|Rose|Titanic;Yann Tiersen|Comptine|Amélie Poulain;Vangelis|Chariots of Fire|Les Chariots de feu;Berlin|Take My Breath Away|Top Gun;Whitney Houston|I Will Always Love You|Bodyguard".split(";"));
+THEMES["Dessins animés"].push(..."Jerry Orbach|Be Our Guest|La Belle et la Bête;Phil Harris|Bare Necessities|Le Livre de la jungle;Dwayne Johnson|You're Welcome|Vaiana;Judy Kuhn|Colors of the Wind|Pocahontas;Michael Giacchino|Le Festin|Ratatouille;Shakira|Try Everything|Zootopie".split(";"));
+THEMES["Tubes français"].push(..."Stromae|Tous les mêmes;Angèle|Tout oublier;Louane|Avenir;Julien Clerc|Ma préférence;Michel Berger|Le paradis blanc;Daniel Balavoine|L'aziza;Florent Pagny|Savoir aimer;Pascal Obispo|Lucie;Zazie|Zen;Bénabar|Le dîner;Kyo|Dernière danse;Superbus|Butterfly;Yannick|Ces soirées-là;Magic System|Magic in the Air;Keen'V|J'aimerais trop;Dalida|Paroles paroles".split(";"));
+THEMES["Années 80"].push(..."Michael Jackson|Smooth Criminal;Madonna|La Isla Bonita;Queen|Under Pressure;Nena|99 Luftballons;The Buggles|Video Killed the Radio Star;Falco|Rock Me Amadeus;Talk Talk|It's My Life;Bananarama|Venus;Ray Parker|Ghostbusters;David Bowie|Let's Dance;Tina Turner|What's Love Got to Do with It".split(";"));
+THEMES["Hits 2010+"].push(..."The Weeknd|Save Your Tears;Ed Sheeran|Bad Habits;Bruno Mars|Just the Way You Are;Katy Perry|Roar;Rihanna|Diamonds;Black Eyed Peas|I Gotta Feeling;Major Lazer|Lean On;Charlie Puth|Attention;Camila Cabello|Havana;Lewis Capaldi|Someone You Loved;Tones|Dance Monkey".split(";"));
+THEMES["Rock"].push(..."AC/DC|Hells Bells;Nirvana|Lithium;Muse|Starlight;Linkin Park|In the End;Green Day|American Idiot;Journey|Don't Stop Believin';The Police|Roxanne;Dire Straits|Sultans of Swing;Blink-182|All the Small Things;Franz Ferdinand|Take Me Out".split(";"));
+THEMES["Films"].push(..."John Williams|Hedwig|Harry Potter;Shirley Bassey|Goldfinger|James Bond;Eminem|Lose Yourself|8 Mile;Bill Medley|The Time of My Life|Dirty Dancing;Chuck Berry|You Never Can Tell|Pulp Fiction;Seal|Kiss from a Rose|Batman Forever;Coolio|Gangsta's Paradise|Esprits rebelles".split(";"));
+THEMES["Dessins animés"].push(..."Joseph Williams|Hakuna Matata|Le Roi lion;Randy Newman|Strange Things|Toy Story;Kristen Bell|For the First Time in Forever|La Reine des neiges;John Powell|Test Drive|Dragons;Joe Hisaishi|Merry-Go-Round of Life|Le Château ambulant;Joe Hisaishi|One Summer's Day|Le Voyage de Chihiro".split(";"));
+THEMES["Tubes français"].push(..."Stromae|Santé;Angèle|Bruxelles je t'aime;Indochine|J'ai demandé à la lune;Francis Cabrel|Petite Marie;Jean-Jacques Goldman|Je te donne;Michel Polnareff|On ira tous au paradis;France Gall|Résiste;Véronique Sanson|Chanson sur ma drôle de vie;Gala|Freed from Desire;Christine and the Queens|Christine;Vitaa|Confessions nocturnes".split(";"));
+THEMES["Années 80"].push(..."Cyndi Lauper|Time After Time;Bonnie Tyler|Total Eclipse of the Heart;Pet Shop Boys|It's a Sin;Kim Wilde|Kids in America;Starship|We Built This City;Huey Lewis|The Power of Love;Yazoo|Don't Go".split(";"));
+THEMES["Hits 2010+"].push(..."Harry Styles|Watermelon Sugar;Billie Eilish|Ocean Eyes;Dua Lipa|Houdini;Sabrina Carpenter|Espresso;Benson Boone|Beautiful Things;Lady Gaga|Die with a Smile".split(";"));
+THEMES["Rock"].push(..."The Beatles|Help;Queen|Somebody to Love;Bon Jovi|It's My Life;Survivor|Burning Heart;Led Zeppelin|Immigrant Song;The Who|Baba O'Riley;Coldplay|Yellow".split(";"));
+const $=s=>document.querySelector(s),audio=new Audio();
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const norm=s=>s.normalize("NFD").replace(/[^a-z0-9]/gi,"").toLowerCase();
+const label=s=>{const a=s.split("|");return a[2]||a[0]+" : "+a[1]};
+const SH=["▲","◆","●","■"];
+let n=0,timer,g;
+const conf={cats:["Tubes français"],count:5,base:1000},PREFIX="blindtest-axl-";
+let code="";
+const phones=[];
+function el(tag,text,cls,f){const e=document.createElement(tag);e.textContent=text==null?"":text;if(cls)e.className=cls;if(f)e.onclick=f;return e}
+let phase="setup",q=null,note="";
+function lev(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,r[j]+1,r[j-1]+(a[i-1]!==b[j-1]));r=c}return r[b.length]}
+const forms=s=>{const b=s.replace(/\(.*?\)/g,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();return [b,b.replace(/^(the |le |la |les |l['’])/,"")].map(norm).filter(Boolean)};
+function match(typed,entry){const a=entry.split("|");return forms(typed).some(x=>(a[2]?[a[2]]:[a[0],a[1]]).some(t=>forms(t).some(y=>lev(x,y)<=Math.floor(y.length/5))))}
+const joined=()=>phones.filter(p=>p.conn.open);
+function itunes(term){return new Promise((res,rej)=>{
+  const cb="it"+(++n),s=document.createElement("script");
+  const end=()=>{s.remove();clearTimeout(t);window[cb]=()=>{}};
+  const t=setTimeout(()=>{end();rej()},8000);
+  window[cb]=d=>{end();res(d.results.filter(r=>r.previewUrl))};
+  s.onerror=()=>{end();rej()};
+  s.src="https://itunes.apple.com/search?media=music&entity=song&country=FR&limit=8&callback="+cb+"&term="+encodeURIComponent(term);
+  document.body.append(s);
+})}
+
+
+function render(){
+  const s=$("#screen");s.replaceChildren();
+  if(phase==="setup"){
+    s.append(el("h2","Écran principal"),el("p","Code du salon"),el("div",code,"code"),el("p","Les joueurs ouvrent cette même page, choisissent « Rejoindre » et tapent ce code."));
+    const c=el("div","","grid cats");
+    Object.keys(THEMES).forEach(t=>{const l=el("label"),i=el("input");i.type="checkbox";i.checked=conf.cats.includes(t);i.onchange=()=>{conf.cats=i.checked?[...conf.cats,t]:conf.cats.filter(x=>x!==t)};l.append(i,t);c.append(l)});
+    const set=el("div","","grid");
+    [["Points maximum","base",[100,500,1000]]].forEach(([t,k,v])=>{const l=el("label",t),x=el("select");v.forEach(o=>x.append(new Option(o,o)));x.value=conf[k];x.onchange=()=>conf[k]=+x.value;l.append(x);set.append(l)});
+    const ml=el("label","Mode de réponse"),ms=el("select");ms.append(new Option("Propositions","choix"),new Option("Écrire la réponse","ecrit"));ms.value=conf.mode||"choix";ms.onchange=()=>{conf.mode=ms.value;save("salon",conf)};ml.append(ms);set.append(ml);
+    const nl=el("label","Nombre de questions"),ni=el("input");ni.type="number";ni.min=1;ni.inputMode="numeric";ni.value=conf.count;ni.oninput=()=>{conf.count=Math.max(1,Math.floor(+ni.value)||1);};nl.append(ni);set.append(nl);
+    s.append(c,set,el("p",note||"Joueurs connectés : "+(joined().map(p=>p.name).join(", ")||"aucun")),el("button","Lancer la partie","main big",start));
+  }else if(phase==="load")s.append(el("p","Chargement de l'extrait…"));
+  else if(phase==="play"||phase==="reveal"){
+    s.append(el("p",q.cat+", extrait "+(g.i+1)+" sur "+g.total));
+    if(phase==="play"){const b=el("div","","bar"),f=el("i");f.id="fill";f.style.width=q.left/30*100+"%";b.append(f);s.append(el("div","","disc spin"),b,el("p",joined().filter(p=>p.pick!=null).length+" réponse(s) sur "+joined().length));if(q.blocked)s.append(el("button","Lancer le son","main",play))}
+    else s.append(el("h2","C'était "+label(q.s)));
+    const a=el("div","","ans");if(conf.mode!=="ecrit")q.opts.forEach((o,i)=>a.append(el("div",SH[i]+" "+o,"c"+i+(phase==="reveal"&&o!==label(q.s)?" dim":""))));s.append(a);
+    if(phase==="reveal"){rank().forEach((p,i)=>s.append(el("p",(i+1)+". "+p.name+" : "+p.score+" points")));s.append(el("button","Continuer","main",()=>{g.i++;next()}))}
+  }else{
+    s.append(el("h1","Podium"),...rank().map((p,i)=>el("h2",(i+1)+". "+p.name+" : "+p.score)),el("button","Retour au salon","main",()=>{phase="setup";render()}));
+  }
+  sync();
+}
+function sync(){
+  phones.forEach(p=>{if(p.conn.open)p.conn.send({phase,mode:conf.mode||"choix",round:g?g.i:0,n:q?q.opts.length:4,done:p.pick!=null,score:p.score,gain:p.gain,name:p.name})});
+}
+const check=()=>{if(phase==="play"&&joined().length&&joined().every(p=>p.pick!=null))reveal();else render()};
+function host(){
+  code=String(1000+Math.floor(Math.random()*9000));
+  $("#screen").replaceChildren(el("p","Création du salon…"));
+  if(!window.Peer)return fail("La connexion n'a pas pu se charger. Vérifie internet et recharge la page.");
+  const peer=new Peer(PREFIX+code);
+  peer.on("open",render);
+  peer.on("disconnected",()=>{if(!peer.destroyed)peer.reconnect()});
+  peer.on("error",e=>{if(e.type==="unavailable-id"){peer.destroy();host()}else if(!peer.open)fail("Impossible de créer le salon ("+e.type+").")});
+  peer.on("connection",conn=>{
+    conn.on("data",m=>{
+      let p=phones.find(x=>x.conn===conn);
+      if(!p&&typeof m.join==="string"){
+        const name=m.join.trim().slice(0,20);
+        p=phones.find(x=>x.name===name);
+        if(!name||(p&&p.conn.open))return conn.send({error:"Ce pseudo est déjà pris."});
+        if(p)p.conn=conn;else phones.push({name,conn,score:0,pick:null,gain:0,left:0});
+        return check();
+      }
+      if(p&&phase==="play"&&p.pick==null&&m.round===g.i&&m.answer!=null){
+        p.pick=conf.mode==="ecrit"?String(m.answer).slice(0,80):+m.answer;p.left=q.left;check();
+      }
+    });
+    conn.on("close",()=>check());
+  });
+  addEventListener("beforeunload",e=>e.preventDefault());
+}
+function fail(text){$("#screen").replaceChildren(el("p",text),el("button","Retour au menu","main",()=>location.reload()))}
+function menu(){
+  const box=el("div","","grid");
+  box.append(el("button","Créer une partie","main big",host),el("button","Rejoindre une partie","main big",join));
+  $("#screen").replaceChildren(el("p","Crée le salon sur le grand écran, rejoins-le depuis ton téléphone."),box);
+}
+function join(){
+  const c=el("input"),n=el("input"),msg=el("p"),box=el("div","","grid");
+  c.placeholder="Code du salon";c.inputMode="numeric";c.maxLength=4;n.placeholder="Ton pseudo";n.maxLength=20;
+  let peer,last="";
+  const go=el("button","Rejoindre","main",()=>{
+    if(!c.value.trim()||!n.value.trim())return msg.textContent="Remplis le code et le pseudo.";
+    if(!window.Peer)return fail("La connexion n'a pas pu se charger. Recharge la page.");
+    msg.textContent="Connexion…";go.disabled=true;
+    if(peer)peer.destroy();
+    peer=new Peer();
+    const stop=t=>{clearTimeout(wait);msg.textContent=t;go.disabled=false};
+    const wait=setTimeout(()=>stop("Connexion impossible. Essaie un autre réseau."),15000);
+    peer.on("error",e=>stop(e.type==="peer-unavailable"?"Salon introuvable. Vérifie le code.":"Erreur de connexion ("+e.type+")."));
+    peer.on("open",()=>{
+      const conn=peer.connect(PREFIX+c.value.trim(),{reliable:true});
+      conn.on("open",()=>conn.send({join:n.value}));
+      conn.on("data",m=>{
+        clearTimeout(wait);
+        if(m.error)return stop(m.error);
+        const key=JSON.stringify(m);if(key!==last){last=key;player(m,conn)}
+      });
+      conn.on("close",()=>fail("Connexion avec l'écran principal perdue. Reviens avec le même pseudo pour garder tes points."));
+    });
+  });
+  box.append(c,n,go);
+  $("#screen").replaceChildren(box,msg,el("button","Retour","",()=>{if(peer)peer.destroy();menu()}));
+}
+function player(m,conn){
+  const d=el("div","","phone");d.append(el("p",m.name+" : "+m.score+" points"));
+  const send=v=>{conn.send({answer:v,round:m.round});d.replaceChildren(el("h2","Réponse envoyée"))};
+  if(m.phase==="play"&&!m.done&&m.mode==="ecrit"){
+    const i=el("input");i.placeholder="Ta réponse";const ok=()=>{if(i.value.trim())send(i.value)};i.onkeydown=e=>{if(e.key==="Enter")ok()};d.append(i,el("button","Envoyer","main",ok));
+  }else if(m.phase==="play"&&!m.done){
+    const a=el("div","","ans");SH.slice(0,m.n).forEach((x,k)=>a.append(el("button",x,"c"+k,()=>send(k))));d.append(a);
+  }else if(m.phase==="play")d.append(el("h2","Réponse envoyée"));
+  else if(m.phase==="reveal")d.append(el("h2",m.gain?"Bravo, +"+m.gain:"Raté"));
+  else d.append(el("p",m.phase==="end"?"Partie terminée.":"Connecté. Regarde l'écran principal."));
+  $("#screen").replaceChildren(d);
+}
+const rank=()=>joined().sort((a,b)=>b.score-a.score);
+function start(){
+  if(!joined().length){note="Fais d'abord rejoindre au moins un téléphone.";return render()}
+  const queue=mix(conf.cats.flatMap(cat=>THEMES[cat].map(s=>({s,cat}))));
+  if(!queue.length){note="Coche au moins une catégorie.";return render()}
+  note="";phones.forEach(p=>p.score=0);g={queue,i:0,total:Math.min(conf.count,queue.length)};next();
+}
+async function next(){
+  clearInterval(timer);audio.pause();
+  if(g.i>=g.total){phase="end";return render()}
+  phase="load";render();
+  const {s,cat}=g.queue[g.i],[artist,title]=s.split("|");
+  let hit;
+  try{hit=(await itunes(artist+" "+title)).find(r=>norm(r.artistName).includes(norm(artist))&&norm(r.trackName).includes(norm(title)))}catch{}
+  if(!hit){g.queue.splice(g.i,1);g.total=Math.min(g.total,g.queue.length);if(!g.queue.length){phase="setup";note="Aucun extrait chargé. Vérifie ta connexion.";return render()}return next()}
+  phones.forEach(p=>{p.pick=null;p.gain=0;p.text=""});
+  q={s,cat,url:hit.previewUrl,left:30,opts:mix([label(s),...mix([...new Set(THEMES[cat].map(label))].filter(x=>x!==label(s))).slice(0,3)])};
+  phase="play";render();play();
+}
+function play(){
+  audio.src=q.url;
+  audio.play().then(()=>{q.blocked=false;render();clearInterval(timer);timer=setInterval(()=>{q.left-=.1;const f=$("#fill");if(f)f.style.width=q.left/30*100+"%";if(q.left<=0)reveal()},100)}).catch(()=>{q.blocked=true;render()});
+}
+function reveal(){
+  clearInterval(timer);phase="reveal";
+  joined().forEach(p=>{p.gain=p.pick!=null&&(conf.mode==="ecrit"?match(p.pick,q.s):q.opts[p.pick]===label(q.s))?Math.round(conf.base*(.5+Math.max(p.left,0)/60)):0;p.score+=p.gain});
+  render();
+}
+menu();
+</script>
+</body>
+</html>
