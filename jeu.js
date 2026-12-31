@@ -19,7 +19,7 @@ function itunes(term){return new Promise((res,rej)=>{
   const t=setTimeout(()=>{end();rej()},8000);
   window[cb]=d=>{end();res(d.results.filter(r=>r.previewUrl))};
   s.onerror=()=>{end();rej()};
-  s.src="https://itunes.apple.com/search?media=music&entity=song&country=FR&limit=8&callback="+cb+"&term="+encodeURIComponent(term);
+  s.src="https://itunes.apple.com/search?media=music&entity=song&country=FR&limit=50&callback="+cb+"&term="+encodeURIComponent(term);
   document.body.append(s);
 })}
 
@@ -130,7 +130,7 @@ function start(){
   if(!joined().length){note="Fais d'abord rejoindre au moins un téléphone.";return render()}
   const queue=mix(conf.cats.flatMap(cat=>THEMES[cat].map(s=>({s,cat}))));
   if(!queue.length){note="Coche au moins une catégorie.";return render()}
-  note="";phones.forEach(p=>p.score=0);g={queue,i:0,total:Math.min(conf.count,queue.length)};next();
+  note="";phones.forEach(p=>p.score=0);g={used:new Set(),queue,i:0,total:Math.min(conf.count,queue.length)};next();
 }
 async function next(){
   clearInterval(timer);audio.pause();
@@ -138,7 +138,13 @@ async function next(){
   phase="load";render();
   const {s,cat}=g.queue[g.i],[artist,title]=s.split("|");
   let hit;
-  try{hit=(await itunes(artist+" "+title)).find(r=>norm(r.artistName).includes(norm(artist))&&norm(r.trackName).includes(norm(title)))}catch{}
+  try{
+    if(artist==="*"){
+      const l=(await itunes(title+" soundtrack")).filter(r=>norm(r.collectionName||"").includes(norm(title))&&!/karaoke|tribute|cover|lullab|8.?bit|made famous|piano/i.test(r.collectionName+r.trackName+r.artistName)&&!g.used.has(r.previewUrl));
+      hit=l[Math.floor(Math.random()*l.length)];
+    }else hit=(await itunes(artist+" "+title)).find(r=>norm(r.artistName).includes(norm(artist))&&norm(r.trackName).includes(norm(title)));
+  }catch{}
+  if(hit)g.used.add(hit.previewUrl);
   if(!hit){g.queue.splice(g.i,1);g.total=Math.min(g.total,g.queue.length);if(!g.queue.length){phase="setup";note="Aucun extrait chargé. Vérifie ta connexion.";return render()}return next()}
   phones.forEach(p=>{p.pick=null;p.gain=0;p.text=""});
   q={s,cat,url:hit.previewUrl,left:conf.time,late:false,opts:mix([label(s),...mix([...new Set(THEMES[cat].map(label))].filter(x=>x!==label(s))).slice(0,3)])};
