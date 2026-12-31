@@ -1,6 +1,11 @@
 // Une musique par ligne : "Artiste|Titre" ou "Artiste|Titre|Film, série ou marque"
 const THEMES={
 "Tubes français":[
+  "Indila|S.O.S",
+  "Zaz|On ira",
+  "Black M|Je ne dirai rien",
+  "Stromae|Peace or Violence",
+  "Angèle|Ta reine",
   "Stromae|Alors on danse",
   "Angèle|Balance ton quoi",
   "Indochine|L'aventurier",
@@ -432,6 +437,9 @@ const THEMES={
   "The Pointer Sisters|Jump"
 ],
 "Hits 2010+":[
+  "Alex Warren|Ordinary",
+  "Lola Young|Messy",
+  "Charli XCX|360",
   "The Weeknd|Blinding Lights",
   "Ed Sheeran|Shape of You",
   "Pharrell Williams|Happy",
@@ -637,6 +645,10 @@ const THEMES={
   "Anne-Marie|2002"
 ],
 "Rock":[
+  "Muse|Madness",
+  "Coldplay|Clocks",
+  "The Cranberries|Salvation",
+  "Queen|Fat Bottomed Girls",
   "AC/DC|Back In Black",
   "Nirvana|Smells Like Teen Spirit",
   "Queen|We Will Rock You",
@@ -1047,6 +1059,42 @@ const THEMES={
   "Daniel Pemberton|Across the Spider-Verse|Spider-Man"
 ],
 "Pubs (devine la marque)":[
+  "Andreas Johnson|Glorious|Nutella",
+  "Thomas Azier|Red Eyes|Yves Saint Laurent",
+  "Las Ketchup|Aserejé|Zalando",
+  "Vanessa Carlton|A Thousand Miles|KFC",
+  "Céline Dion|I'm Alive|Charlotte Tilbury",
+  "Mouloudji|L'amour, l'amour, l'amour|Intermarché",
+  "Henri Salvador|J'ai tant rêvé|Intermarché",
+  "Dalida|Histoire d'un amour|Intermarché",
+  "Terrenoire|Jusqu'à mon dernier souffle|Intermarché",
+  "Daft Punk|One More Time|LEGO",
+  "Yves Montand|À bicyclette|SNCF",
+  "Bandolero|Paris Latino|Nike",
+  "Lorn|Acid Rain|Cupra",
+  "Housequake|Giddy Up|Tourtel Twist",
+  "Percy Sledge|When a Man Loves a Woman|Levi's",
+  "Eddie Cochran|C'mon Everybody|Levi's",
+  "Muddy Waters|Mannish Boy|Levi's",
+  "Dinah Washington|Mad About the Boy|Levi's",
+  "Smoke City|Underwater Love|Levi's",
+  "Black Eyed Peas|Hey Mama|Apple",
+  "Chairlift|Bruises|Apple",
+  "The Beatles|Revolution|Nike",
+  "Elvis|A Little Less Conversation|Nike",
+  "The Rolling Stones|Start Me Up|Microsoft",
+  "Madonna|Ray of Light|Microsoft",
+  "Nick Drake|Pink Moon|Volkswagen",
+  "Trio|Da Da Da|Volkswagen",
+  "Phil Collins|In the Air Tonight|Cadbury",
+  "Lily Allen|Somewhere Only We Know|John Lewis",
+  "Gabrielle Aplin|The Power of Love|John Lewis",
+  "Elton John|Your Song|John Lewis",
+  "Iggy Pop|Lust for Life|Royal Caribbean",
+  "Louis Armstrong|We Have All the Time in the World|Guinness",
+  "Leftfield|Phat Planet|Guinness",
+  "The Fratellis|Flathead|Apple",
+  "Wolfmother|Love Train|Apple",
   "Marvin Gaye|I Heard It Through the Grapevine|Levi's",
   "The Clash|Should I Stay or Should I Go|Levi's",
   "Babylon Zoo|Spaceman|Levi's",
@@ -1158,11 +1206,11 @@ const THEMES={
 
 // BO : "nom sur iTunes~nom affiché". Le jeu pioche un morceau au hasard dans la bande originale (6 tirages possibles par œuvre).
 const OEUVRES={
- "Films": "Harry Potter;Star Wars;Jurassic Park;Gladiator;Interstellar;Inception;Titanic;Avatar;Pirates of the Caribbean~Pirates des Caraïbes;The Lord of the Rings~Le Seigneur des anneaux;Indiana Jones;Back to the Future~Retour vers le futur;The Avengers~Avengers;Top Gun;Rocky;The Greatest Showman;La La Land;Dune;The Dark Knight",
- "Animés": "Naruto;One Piece;Dragon Ball;Attack on Titan~L'Attaque des Titans;Demon Slayer;Jujutsu Kaisen;My Hero Academia;Death Note;Fullmetal Alchemist;Tokyo Ghoul;Bleach;Cowboy Bebop;Chainsaw Man;Frieren;Haikyu;Hunter x Hunter;Sword Art Online;Evangelion",
- "Dessins animés": "The Simpsons~Les Simpson;SpongeBob~Bob l'éponge;Phineas and Ferb~Phinéas et Ferb;Gravity Falls;Steven Universe;Adventure Time;Arcane;Miraculous;My Little Pony;Avatar The Last Airbender~Avatar, le dernier maître de l'air;Rick and Morty~Rick et Morty;DuckTales~La Bande à Picsou;Teen Titans;Kim Possible;Scooby-Doo;PAW Patrol~La Pat' Patrouille;The Owl House~Luz à Osville;Amphibia;Hazbin Hotel;South Park;Family Guy",
- "Films d'animation": "Frozen~La Reine des neiges;The Lion King~Le Roi lion;Toy Story;Shrek;Moana~Vaiana;Encanto;Coco;Ratatouille;Aladdin;Mulan;Tarzan;Zootopia~Zootopie;How to Train Your Dragon~Dragons;Spider-Verse~Spider-Man;Kung Fu Panda;Spirited Away~Le Voyage de Chihiro;Tangled~Raiponce;The Incredibles~Les Indestructibles",
- "Séries TV": "Game of Thrones;Stranger Things;The Witcher;Peaky Blinders;Breaking Bad;Friends;Westworld;Succession;The Crown;Doctor Who;Sherlock;The Mandalorian;Wednesday~Mercredi;Squid Game;Vikings;Outlander;Bridgerton;Euphoria;The Boys;Glee",
- "Jeux vidéo": "Minecraft;Undertale;Deltarune;Hollow Knight;Skyrim;Halo;The Last of Us;God of War;Assassin's Creed;Doom;Stardew Valley;Cuphead;Hades;Celeste;Portal;The Witcher 3;Cyberpunk 2077;Red Dead Redemption;Persona 5"
+ "Films": "Harry Potter;Star Wars;Jurassic Park;Gladiator;Interstellar;Inception;Titanic;Avatar;Pirates of the Caribbean~Pirates des Caraïbes;The Lord of the Rings~Le Seigneur des anneaux;Indiana Jones;Back to the Future~Retour vers le futur;The Avengers~Avengers;Top Gun;Rocky;The Greatest Showman;La La Land;Dune;The Dark Knight;Forrest Gump;Braveheart;Amélie;Joker;Oppenheimer;Barbie;Bohemian Rhapsody;Guardians of the Galaxy~Les Gardiens de la Galaxie;Mamma Mia;Grease",
+ "Animés": "Naruto;One Piece;Dragon Ball;Attack on Titan~L'Attaque des Titans;Demon Slayer;Jujutsu Kaisen;My Hero Academia;Death Note;Fullmetal Alchemist;Tokyo Ghoul;Bleach;Cowboy Bebop;Chainsaw Man;Frieren;Haikyu;Hunter x Hunter;Sword Art Online;Evangelion;Spy x Family;Black Clover;Fairy Tail;Code Geass;Steins;JoJo;Blue Lock;Dandadan;One Punch Man;Oshi no Ko",
+ "Dessins animés": "The Simpsons~Les Simpson;SpongeBob~Bob l'éponge;Phineas and Ferb~Phinéas et Ferb;Gravity Falls;Steven Universe;Adventure Time;Arcane;Miraculous;My Little Pony;Avatar The Last Airbender~Avatar, le dernier maître de l'air;Rick and Morty~Rick et Morty;DuckTales~La Bande à Picsou;Teen Titans;Kim Possible;Scooby-Doo;PAW Patrol~La Pat' Patrouille;The Owl House~Luz à Osville;Amphibia;Hazbin Hotel;South Park;Family Guy;Ben 10;Danny Phantom;Sonic X;Castlevania;Invincible;She-Ra;Futurama;BoJack Horseman",
+ "Films d'animation": "Frozen~La Reine des neiges;The Lion King~Le Roi lion;Toy Story;Shrek;Moana~Vaiana;Encanto;Coco;Ratatouille;Aladdin;Mulan;Tarzan;Zootopia~Zootopie;How to Train Your Dragon~Dragons;Spider-Verse~Spider-Man;Kung Fu Panda;Spirited Away~Le Voyage de Chihiro;Tangled~Raiponce;The Incredibles~Les Indestructibles;Cars;Up~Là-haut;Inside Out~Vice-versa;Despicable Me~Moi, moche et méchant;Sing~Tous en scène;Trolls~Les Trolls;Beauty and the Beast~La Belle et la Bête;The Little Mermaid~La Petite Sirène;Luca;Soul",
+ "Séries TV": "Game of Thrones;Stranger Things;The Witcher;Peaky Blinders;Breaking Bad;Friends;Westworld;Succession;The Crown;Doctor Who;Sherlock;The Mandalorian;Wednesday~Mercredi;Squid Game;Vikings;Outlander;Bridgerton;Euphoria;The Boys;Glee;The Last of Us;Fallout;Narcos;Dexter;Lost;Prison Break;The Walking Dead;Emily in Paris;Cobra Kai;Severance",
+ "Jeux vidéo": "Minecraft;Undertale;Deltarune;Hollow Knight;Skyrim;Halo;The Last of Us;God of War;Assassin's Creed;Doom;Stardew Valley;Cuphead;Hades;Celeste;Portal;The Witcher 3;Cyberpunk 2077;Red Dead Redemption;Persona 5;Elden Ring;Dark Souls;Final Fantasy VII;NieR~NieR Automata;Genshin Impact;Baldur's Gate 3;Ori and the Blind Forest~Ori;Terraria;Subnautica;Metal Gear Solid"
 };
 for(const cat in OEUVRES)for(const o of OEUVRES[cat].split(";")){const [nom,affiche]=o.split("~");for(let k=1;k<=6;k++)THEMES[cat].push("*|"+nom+"|"+(affiche||nom)+"|"+k)}
