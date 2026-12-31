@@ -1,4 +1,4 @@
-# Blind test
+# Blind test.
 
 Blind test musical à plusieurs : un grand écran joue la musique, les téléphones répondent.
 
