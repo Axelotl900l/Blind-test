@@ -4,7 +4,7 @@ const norm=s=>s.normalize("NFD").replace(/[^a-z0-9]/gi,"").toLowerCase();
 const label=s=>{const a=s.split("|");return a[2]||a[0]+" : "+a[1]};
 const SH=["▲","◆","●","■"];
 let n=0,timer,g;
-const conf={cats:["Tubes français"],count:5,base:1000},PREFIX="blindtest-axl-";
+const conf={cats:["Tubes français"],count:5,base:1000,time:45},PREFIX="blindtest-axl-";
 let code="";
 const phones=[];
 function el(tag,text,cls,f){const e=document.createElement(tag);e.textContent=text==null?"":text;if(cls)e.className=cls;if(f)e.onclick=f;return e}
@@ -34,13 +34,14 @@ function render(){
     [["Points maximum","base",[100,500,1000]]].forEach(([t,k,v])=>{const l=el("label",t),x=el("select");v.forEach(o=>x.append(new Option(o,o)));x.value=conf[k];x.onchange=()=>conf[k]=+x.value;l.append(x);set.append(l)});
     const ml=el("label","Mode de réponse"),ms=el("select");ms.append(new Option("Propositions","choix"),new Option("Écrire la réponse","ecrit"));ms.value=conf.mode||"choix";ms.onchange=()=>{conf.mode=ms.value;save("salon",conf)};ml.append(ms);set.append(ml);
     const nl=el("label","Nombre de questions"),ni=el("input");ni.type="number";ni.min=1;ni.inputMode="numeric";ni.value=conf.count;ni.oninput=()=>{conf.count=Math.max(1,Math.floor(+ni.value)||1);};nl.append(ni);set.append(nl);
+    const tl=el("label","Temps par question (secondes)"),ts=el("select");[30,45,60,90].forEach(v=>ts.append(new Option(v,v)));ts.value=conf.time;ts.onchange=()=>conf.time=+ts.value;tl.append(ts);set.append(tl);
     s.append(c,set,el("p",note||"Joueurs connectés : "+(joined().map(p=>p.name).join(", ")||"aucun")),el("button","Lancer la partie","main big",start));
   }else if(phase==="load")s.append(el("p","Chargement de l'extrait…"));
   else if(phase==="play"||phase==="reveal"){
     s.append(el("p",q.cat+", extrait "+(g.i+1)+" sur "+g.total));
-    if(phase==="play"){const b=el("div","","bar"),f=el("i");f.id="fill";f.style.width=q.left/30*100+"%";b.append(f);s.append(el("div","","disc spin"),b,el("p",joined().filter(p=>p.pick!=null).length+" réponse(s) sur "+joined().length));if(q.blocked)s.append(el("button","Lancer le son","main",play))}
+    if(phase==="play"){const b=el("div","","bar"),f=el("i");f.id="fill";f.style.width=q.left/conf.time*100+"%";b.append(f);s.append(el("div","","disc spin"),b,el("p",joined().filter(p=>p.pick!=null).length+" réponse(s) sur "+joined().length));if(q.blocked)s.append(el("button","Lancer le son","main",play))}
     else s.append(el("h2","C'était "+label(q.s)));
-    const a=el("div","","ans");if(conf.mode!=="ecrit")q.opts.forEach((o,i)=>a.append(el("div",SH[i]+" "+o,"c"+i+(phase==="reveal"&&o!==label(q.s)?" dim":""))));s.append(a);
+    const a=el("div","","ans");if(conf.mode!=="ecrit"||q.late)q.opts.forEach((o,i)=>a.append(el("div",SH[i]+" "+o,"c"+i+(phase==="reveal"&&o!==label(q.s)?" dim":""))));s.append(a);
     if(phase==="reveal"){rank().forEach((p,i)=>s.append(el("p",(i+1)+". "+p.name+" : "+p.score+" points")));s.append(el("button","Continuer","main",()=>{g.i++;next()}))}
   }else{
     s.append(el("h1","Podium"),...rank().map((p,i)=>el("h2",(i+1)+". "+p.name+" : "+p.score)),el("button","Retour au salon","main",()=>{phase="setup";render()}));
@@ -48,7 +49,7 @@ function render(){
   sync();
 }
 function sync(){
-  phones.forEach(p=>{if(p.conn.open)p.conn.send({phase,mode:conf.mode||"choix",round:g?g.i:0,n:q?q.opts.length:4,done:p.pick!=null,score:p.score,gain:p.gain,name:p.name})});
+  phones.forEach(p=>{if(p.conn.open)p.conn.send({phase,mode:conf.mode==="ecrit"&&!(q&&q.late)?"ecrit":"choix",round:g?g.i:0,n:q?q.opts.length:4,done:p.pick!=null,score:p.score,gain:p.gain,name:p.name})});
 }
 const check=()=>{if(phase==="play"&&joined().length&&joined().every(p=>p.pick!=null))reveal();else render()};
 function host(){
@@ -70,7 +71,9 @@ function host(){
         return check();
       }
       if(p&&phase==="play"&&p.pick==null&&m.round===g.i&&m.answer!=null){
-        p.pick=conf.mode==="ecrit"?String(m.answer).slice(0,80):+m.answer;p.left=q.left;check();
+        const typed=typeof m.answer==="string";
+        if(typed?conf.mode!=="ecrit":conf.mode==="ecrit"&&!q.late)return;
+        p.pick=typed?m.answer.slice(0,80):m.answer;p.late=!typed&&conf.mode==="ecrit";p.left=q.left;check();
       }
     });
     conn.on("close",()=>check());
@@ -138,16 +141,16 @@ async function next(){
   try{hit=(await itunes(artist+" "+title)).find(r=>norm(r.artistName).includes(norm(artist))&&norm(r.trackName).includes(norm(title)))}catch{}
   if(!hit){g.queue.splice(g.i,1);g.total=Math.min(g.total,g.queue.length);if(!g.queue.length){phase="setup";note="Aucun extrait chargé. Vérifie ta connexion.";return render()}return next()}
   phones.forEach(p=>{p.pick=null;p.gain=0;p.text=""});
-  q={s,cat,url:hit.previewUrl,left:30,opts:mix([label(s),...mix([...new Set(THEMES[cat].map(label))].filter(x=>x!==label(s))).slice(0,3)])};
+  q={s,cat,url:hit.previewUrl,left:conf.time,late:false,opts:mix([label(s),...mix([...new Set(THEMES[cat].map(label))].filter(x=>x!==label(s))).slice(0,3)])};
   phase="play";render();play();
 }
 function play(){
-  audio.src=q.url;
-  audio.play().then(()=>{q.blocked=false;render();clearInterval(timer);timer=setInterval(()=>{q.left-=.1;const f=$("#fill");if(f)f.style.width=q.left/30*100+"%";if(q.left<=0)reveal()},100)}).catch(()=>{q.blocked=true;render()});
+  audio.src=q.url;audio.loop=true;
+  audio.play().then(()=>{q.blocked=false;render();clearInterval(timer);timer=setInterval(()=>{q.left-=.1;const f=$("#fill");if(f)f.style.width=q.left/conf.time*100+"%";if(q.left<=0)return reveal();if(conf.mode==="ecrit"&&!q.late&&q.left<=15){q.late=true;render()}},100)}).catch(()=>{q.blocked=true;render()});
 }
 function reveal(){
   clearInterval(timer);phase="reveal";
-  joined().forEach(p=>{p.gain=p.pick!=null&&(conf.mode==="ecrit"?match(p.pick,q.s):q.opts[p.pick]===label(q.s))?Math.round(conf.base*(.5+Math.max(p.left,0)/60)):0;p.score+=p.gain});
+  joined().forEach(p=>{p.gain=p.pick!=null&&(typeof p.pick==="string"?match(p.pick,q.s):q.opts[p.pick]===label(q.s))?Math.round(conf.base*(.5+Math.max(p.left,0)/(2*conf.time))*(p.late?.5:1)):0;p.score+=p.gain});
   render();
 }
 menu();
