@@ -1,6 +1,12 @@
 // Une musique par ligne : "Artiste|Titre" ou "Artiste|Titre|Film, série ou marque"
 const THEMES={
 "Tubes français":[
+  "Stromae|Mon amour",
+  "Angèle|Démons",
+  "Clara Luciani|Respire encore",
+  "Julien Doré|La fièvre",
+  "Santa|Popcorn salé",
+  "Zaho de Sagazan|La symphonie des éclairs",
   "Indila|S.O.S",
   "Zaz|On ira",
   "Black M|Je ne dirai rien",
@@ -231,6 +237,11 @@ const THEMES={
   "Matt Pokora|On danse"
 ],
 "Années 80":[
+  "Berlin|The Metro",
+  "Kajagoogoo|Too Shy",
+  "Thompson Twins|Hold Me Now",
+  "Matthew Wilder|Break My Stride",
+  "Paul Young|Everytime You Go Away",
   "a-ha|Take On Me",
   "Michael Jackson|Billie Jean",
   "Queen|I Want to Break Free",
@@ -437,6 +448,11 @@ const THEMES={
   "The Pointer Sisters|Jump"
 ],
 "Hits 2010+":[
+  "Gracie Abrams|I Love You, I'm Sorry",
+  "Doechii|Anxiety",
+  "Dua Lipa|Illusion",
+  "Benson Boone|Mystical Magical",
+  "Sabrina Carpenter|Manchild",
   "Alex Warren|Ordinary",
   "Lola Young|Messy",
   "Charli XCX|360",
@@ -645,6 +661,11 @@ const THEMES={
   "Anne-Marie|2002"
 ],
 "Rock":[
+  "Franz Ferdinand|Do You Want To",
+  "The Strokes|Last Nite",
+  "Kaleo|Way Down We Go",
+  "Måneskin|Beggin'",
+  "Greta Van Fleet|Highway Tune",
   "Muse|Madness",
   "Coldplay|Clocks",
   "The Cranberries|Salvation",
@@ -916,6 +937,8 @@ const THEMES={
   "Bryan Adams|Everything I Do|Robin des Bois"
 ],
 "Animés":[
+  "Kenshi Yonezu|IRIS OUT|Chainsaw Man",
+  "Creepy Nuts|Otonoke|Dandadan",
   "Jason Paige|Pokémon|Pokémon",
   "Hironobu Kageyama|Cha-La Head-Cha-La|Dragon Ball Z",
   "Linked Horizon|Guren no Yumiya|L'Attaque des Titans",
@@ -1059,6 +1082,19 @@ const THEMES={
   "Daniel Pemberton|Across the Spider-Verse|Spider-Man"
 ],
 "Pubs (devine la marque)":[
+  "UB40|(I Can't Help) Falling in Love|Lee Cooper",
+  "Queen|We Will Rock You|Pepsi",
+  "Robert Palmer|Johnny and Mary|Renault",
+  "Billy Idol|Eyes Without a Face|Renault",
+  "Duran Duran|Ordinary World|Renault",
+  "Propaganda|P-Machinery|Renault",
+  "The Ronettes|Be My Baby|Levi's",
+  "Screamin' Jay Hawkins|I Put a Spell on You|Perrier",
+  "Jacques Dutronc|Fais pas ci, fais pas ça|Petit Bateau",
+  "Prokofiev|Dance of the Knights|Chanel",
+  "Lalo Schifrin|The Fox|Dim",
+  "Rodolfo|La Colegiala|Nescafé",
+  "The Strokes|The End Has No End|EDF",
   "Andreas Johnson|Glorious|Nutella",
   "Thomas Azier|Red Eyes|Yves Saint Laurent",
   "Las Ketchup|Aserejé|Zalando",
@@ -1206,11 +1242,11 @@ const THEMES={
 
 // BO : "nom sur iTunes~nom affiché". Le jeu pioche un morceau au hasard dans la bande originale (6 tirages possibles par œuvre).
 const OEUVRES={
- "Films": "Harry Potter;Star Wars;Jurassic Park;Gladiator;Interstellar;Inception;Titanic;Avatar;Pirates of the Caribbean~Pirates des Caraïbes;The Lord of the Rings~Le Seigneur des anneaux;Indiana Jones;Back to the Future~Retour vers le futur;The Avengers~Avengers;Top Gun;Rocky;The Greatest Showman;La La Land;Dune;The Dark Knight;Forrest Gump;Braveheart;Amélie;Joker;Oppenheimer;Barbie;Bohemian Rhapsody;Guardians of the Galaxy~Les Gardiens de la Galaxie;Mamma Mia;Grease",
- "Animés": "Naruto;One Piece;Dragon Ball;Attack on Titan~L'Attaque des Titans;Demon Slayer;Jujutsu Kaisen;My Hero Academia;Death Note;Fullmetal Alchemist;Tokyo Ghoul;Bleach;Cowboy Bebop;Chainsaw Man;Frieren;Haikyu;Hunter x Hunter;Sword Art Online;Evangelion;Spy x Family;Black Clover;Fairy Tail;Code Geass;Steins;JoJo;Blue Lock;Dandadan;One Punch Man;Oshi no Ko",
- "Dessins animés": "The Simpsons~Les Simpson;SpongeBob~Bob l'éponge;Phineas and Ferb~Phinéas et Ferb;Gravity Falls;Steven Universe;Adventure Time;Arcane;Miraculous;My Little Pony;Avatar The Last Airbender~Avatar, le dernier maître de l'air;Rick and Morty~Rick et Morty;DuckTales~La Bande à Picsou;Teen Titans;Kim Possible;Scooby-Doo;PAW Patrol~La Pat' Patrouille;The Owl House~Luz à Osville;Amphibia;Hazbin Hotel;South Park;Family Guy;Ben 10;Danny Phantom;Sonic X;Castlevania;Invincible;She-Ra;Futurama;BoJack Horseman",
- "Films d'animation": "Frozen~La Reine des neiges;The Lion King~Le Roi lion;Toy Story;Shrek;Moana~Vaiana;Encanto;Coco;Ratatouille;Aladdin;Mulan;Tarzan;Zootopia~Zootopie;How to Train Your Dragon~Dragons;Spider-Verse~Spider-Man;Kung Fu Panda;Spirited Away~Le Voyage de Chihiro;Tangled~Raiponce;The Incredibles~Les Indestructibles;Cars;Up~Là-haut;Inside Out~Vice-versa;Despicable Me~Moi, moche et méchant;Sing~Tous en scène;Trolls~Les Trolls;Beauty and the Beast~La Belle et la Bête;The Little Mermaid~La Petite Sirène;Luca;Soul",
- "Séries TV": "Game of Thrones;Stranger Things;The Witcher;Peaky Blinders;Breaking Bad;Friends;Westworld;Succession;The Crown;Doctor Who;Sherlock;The Mandalorian;Wednesday~Mercredi;Squid Game;Vikings;Outlander;Bridgerton;Euphoria;The Boys;Glee;The Last of Us;Fallout;Narcos;Dexter;Lost;Prison Break;The Walking Dead;Emily in Paris;Cobra Kai;Severance",
- "Jeux vidéo": "Minecraft;Undertale;Deltarune;Hollow Knight;Skyrim;Halo;The Last of Us;God of War;Assassin's Creed;Doom;Stardew Valley;Cuphead;Hades;Celeste;Portal;The Witcher 3;Cyberpunk 2077;Red Dead Redemption;Persona 5;Elden Ring;Dark Souls;Final Fantasy VII;NieR~NieR Automata;Genshin Impact;Baldur's Gate 3;Ori and the Blind Forest~Ori;Terraria;Subnautica;Metal Gear Solid"
+ "Films": "Harry Potter;Star Wars;Jurassic Park;Gladiator;Interstellar;Inception;Titanic;Avatar;Pirates of the Caribbean~Pirates des Caraïbes;The Lord of the Rings~Le Seigneur des anneaux;Indiana Jones;Back to the Future~Retour vers le futur;The Avengers~Avengers;Top Gun;Rocky;The Greatest Showman;La La Land;Dune;The Dark Knight;Forrest Gump;Braveheart;Amélie;Joker;Oppenheimer;Barbie;Bohemian Rhapsody;Guardians of the Galaxy~Les Gardiens de la Galaxie;Mamma Mia;Grease;Home Alone~Maman, j'ai raté l'avion;Jaws~Les Dents de la mer;Mad Max;Blade Runner",
+ "Animés": "Naruto;One Piece;Dragon Ball;Attack on Titan~L'Attaque des Titans;Demon Slayer;Jujutsu Kaisen;My Hero Academia;Death Note;Fullmetal Alchemist;Tokyo Ghoul;Bleach;Cowboy Bebop;Chainsaw Man;Frieren;Haikyu;Hunter x Hunter;Sword Art Online;Evangelion;Spy x Family;Black Clover;Fairy Tail;Code Geass;Steins;JoJo;Blue Lock;Dandadan;One Punch Man;Oshi no Ko;Naruto Shippuden;Solo Leveling;Your Name",
+ "Dessins animés": "The Simpsons~Les Simpson;SpongeBob~Bob l'éponge;Phineas and Ferb~Phinéas et Ferb;Gravity Falls;Steven Universe;Adventure Time;Arcane;Miraculous;My Little Pony;Avatar The Last Airbender~Avatar, le dernier maître de l'air;Rick and Morty~Rick et Morty;DuckTales~La Bande à Picsou;Teen Titans;Kim Possible;Scooby-Doo;PAW Patrol~La Pat' Patrouille;The Owl House~Luz à Osville;Amphibia;Hazbin Hotel;South Park;Family Guy;Ben 10;Danny Phantom;Sonic X;Castlevania;Invincible;She-Ra;Futurama;BoJack Horseman;The Amazing World of Gumball~Le Monde incroyable de Gumball;Samurai Jack",
+ "Films d'animation": "Frozen~La Reine des neiges;The Lion King~Le Roi lion;Toy Story;Shrek;Moana~Vaiana;Encanto;Coco;Ratatouille;Aladdin;Mulan;Tarzan;Zootopia~Zootopie;How to Train Your Dragon~Dragons;Spider-Verse~Spider-Man;Kung Fu Panda;Spirited Away~Le Voyage de Chihiro;Tangled~Raiponce;The Incredibles~Les Indestructibles;Cars;Up~Là-haut;Inside Out~Vice-versa;Despicable Me~Moi, moche et méchant;Sing~Tous en scène;Trolls~Les Trolls;Beauty and the Beast~La Belle et la Bête;The Little Mermaid~La Petite Sirène;Luca;Soul;WALL-E;Monsters~Monstres et Cie;Madagascar",
+ "Séries TV": "Game of Thrones;Stranger Things;The Witcher;Peaky Blinders;Breaking Bad;Friends;Westworld;Succession;The Crown;Doctor Who;Sherlock;The Mandalorian;Wednesday~Mercredi;Squid Game;Vikings;Outlander;Bridgerton;Euphoria;The Boys;Glee;The Last of Us;Fallout;Narcos;Dexter;Lost;Prison Break;The Walking Dead;Emily in Paris;Cobra Kai;Severance;The Office;Grey's Anatomy;Black Mirror",
+ "Jeux vidéo": "Minecraft;Undertale;Deltarune;Hollow Knight;Skyrim;Halo;The Last of Us;God of War;Assassin's Creed;Doom;Stardew Valley;Cuphead;Hades;Celeste;Portal;The Witcher 3;Cyberpunk 2077;Red Dead Redemption;Persona 5;Elden Ring;Dark Souls;Final Fantasy VII;NieR~NieR Automata;Genshin Impact;Baldur's Gate 3;Ori and the Blind Forest~Ori;Terraria;Subnautica;Metal Gear Solid;Clair Obscur~Clair Obscur : Expedition 33;Ghost of Tsushima;Horizon Zero Dawn"
 };
 for(const cat in OEUVRES)for(const o of OEUVRES[cat].split(";")){const [nom,affiche]=o.split("~");for(let k=1;k<=6;k++)THEMES[cat].push("*|"+nom+"|"+(affiche||nom)+"|"+k)}
